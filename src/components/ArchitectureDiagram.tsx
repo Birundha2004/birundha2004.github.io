@@ -1,41 +1,62 @@
-import { useEffect, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
+import { Check, Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import { architectureNodes, scenarios } from "../data/content";
+import { APPROVAL, OUTPUT, initialWorkflow, workflowReducer } from "../lib/workflow";
 import Reveal from "./Reveal";
 
-export default function ArchitectureDiagram() {
-  const [active, setActive] = useState(0);
-  const node = architectureNodes[active];
+export interface StageRequest {
+  stage: number;
+  key: number;
+}
+
+export default function ArchitectureDiagram({ request }: { request: StageRequest | null }) {
+  const [state, dispatch] = useReducer(workflowReducer, initialWorkflow);
   const [scenarioId, setScenarioId] = useState(scenarios[0].id);
-  const [running, setRunning] = useState(false);
+  const { stage, running, approved, revisions } = state;
+  const node = architectureNodes[stage];
   const scenario = scenarios.find((s) => s.id === scenarioId) ?? scenarios[0];
+  const waiting = stage === APPROVAL && !approved;
+  const draft = scenario.drafts[Math.min(revisions, scenario.drafts.length - 1)];
 
   useEffect(() => {
-    if (!running) return;
-    if (active === architectureNodes.length - 1) {
-      setRunning(false);
-      return;
-    }
-    const t = window.setTimeout(() => setActive((i) => i + 1), 1800);
+    if (request) dispatch({ type: "select", stage: request.stage });
+  }, [request]);
+
+  useEffect(() => {
+    if (!running || waiting) return;
+    const t = window.setTimeout(() => dispatch({ type: "tick" }), 1800);
     return () => window.clearTimeout(t);
-  }, [running, active]);
+  }, [running, waiting, stage]);
 
-  const select = (i: number) => {
-    setRunning(false);
-    setActive(i);
+  const select = (i: number) => dispatch({ type: "select", stage: i });
+  const onKey = (key: string) => {
+    const count = architectureNodes.length;
+    const next =
+      key === "ArrowRight" || key === "ArrowDown" ? (stage + 1) % count
+      : key === "ArrowLeft" || key === "ArrowUp" ? (stage - 1 + count) % count
+      : key === "Home" ? 0
+      : key === "End" ? OUTPUT
+      : null;
+    if (next === null) return false;
+    select(next);
+    document.getElementById(`arch-tab-${architectureNodes[next].id}`)?.focus();
+    return true;
   };
 
-  const move = (delta: number) => {
-    setRunning(false);
-    setActive((i) => (i + delta + architectureNodes.length) % architectureNodes.length);
-  };
+  const step =
+    stage === OUTPUT && !approved
+      ? "Nothing has been sent yet. The draft needs your approval first."
+      : waiting && revisions > 0
+        ? "The assistant has rewritten the draft. It needs your approval again."
+        : scenario.steps[stage];
 
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-5 py-16">
       <Reveal>
         <h2 className="section-title">Try the workflow</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Pick a sample enquiry and run it, or select any stage. This is a simplified illustration
-          with made-up data, not a live system.
+          Run a sample enquiry. You are the staff member: nothing goes out until you approve the
+          draft. This is a simplified illustration with made-up data, not a live system.
         </p>
       </Reveal>
 
@@ -47,7 +68,7 @@ export default function ArchitectureDiagram() {
             aria-pressed={s.id === scenarioId}
             onClick={() => {
               setScenarioId(s.id);
-              select(0);
+              dispatch({ type: "reset" });
             }}
             className={`rounded-full border px-4 py-1.5 text-sm ${
               s.id === scenarioId ? "border-cyan bg-cyan/15 text-text" : "border-line text-muted hover:text-text"
@@ -56,92 +77,90 @@ export default function ArchitectureDiagram() {
             {s.label}
           </button>
         ))}
-        <button
-          type="button"
-          className="btn btn-primary !py-2"
-          onClick={() => {
-            if (running) return setRunning(false);
-            setActive(0);
-            setRunning(true);
-          }}
-        >
-          {running ? "Pause" : "Run sample"}
-        </button>
       </div>
-      <p className="card mt-4 inline-block px-4 py-3">“{scenario.message}”</p>
+      <p className="card mt-4 w-fit px-4 py-3">“{scenario.message}”</p>
 
       <div className="mt-5">
-        <ol
+        <div
           role="tablist"
           aria-label="Agent workflow stages"
-          className="flex flex-col gap-2 lg:flex-row lg:items-stretch lg:gap-0"
+          className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7"
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-              e.preventDefault();
-              move(1);
-            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-              e.preventDefault();
-              move(-1);
-            }
+            if (onKey(e.key)) e.preventDefault();
           }}
         >
           {architectureNodes.map((n, i) => {
-            const selected = i === active;
+            const selected = i === stage;
             return (
-              <li key={n.id} className="flex flex-1 flex-col items-stretch lg:flex-row lg:items-center">
-                <button
-                  type="button"
-                  role="tab"
-                  id={`arch-tab-${n.id}`}
-                  aria-selected={selected}
-                  aria-controls="arch-panel"
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => select(i)}
-                  className={`flex-1 rounded-xl border px-3 py-3 text-left text-sm transition-colors lg:text-center ${
-                    selected
-                      ? "border-cyan bg-cyan/10 text-text shadow-[0_0_30px_-8px_rgb(34_211_238/0.6)]"
+              <button
+                key={n.id}
+                type="button"
+                role="tab"
+                id={`arch-tab-${n.id}`}
+                aria-selected={selected}
+                aria-controls="arch-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => select(i)}
+                className={`rounded-xl border px-3 py-3 text-left text-sm transition-colors ${
+                  selected
+                    ? "border-cyan bg-cyan/10 text-text"
+                    : i < stage
+                      ? "border-blue/50 bg-ink-900 text-text"
                       : "border-line bg-ink-900 text-muted hover:border-blue hover:text-text"
-                  }`}
-                >
-                  <span className="block font-mono text-xs text-violet">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {n.label}
-                </button>
-                {i < architectureNodes.length - 1 && (
-                  <span
-                    aria-hidden
-                    className="self-center py-1 text-blue lg:px-1 lg:py-0"
-                  >
-                    <span className="lg:hidden">↓</span>
-                    <span className="hidden lg:inline">→</span>
-                  </span>
-                )}
-              </li>
+                }`}
+              >
+                <span className="block font-mono text-xs text-violet">{i + 1}</span>
+                {n.short}
+              </button>
             );
           })}
-        </ol>
+        </div>
 
-        <div
-          id="arch-panel"
-          role="tabpanel"
-          aria-labelledby={`arch-tab-${node.id}`}
-          className="card mt-5 p-6"
-        >
-          <h3 className="font-display text-lg font-semibold">
-            <span className="gradient-text">{node.label}</span>
-          </h3>
-          <p className="mt-2 text-muted">{node.detail}</p>
-          <p className="mt-3 border-l-2 border-cyan pl-3" aria-live="polite">
-            {scenario.steps[active]}
-          </p>
-          <div className="mt-4 flex gap-2">
-            <button type="button" className="btn btn-ghost !py-2" onClick={() => move(-1)}>
-              Previous stage
-            </button>
-            <button type="button" className="btn btn-ghost !py-2" onClick={() => move(1)}>
-              Next stage
-            </button>
+        <div id="arch-panel" role="tabpanel" aria-labelledby={`arch-tab-${node.id}`} className="card mt-4 p-6">
+          <div className="lg:min-h-64">
+            <h3 className="font-display text-lg font-semibold">{node.label}</h3>
+            <p className="mt-2 max-w-3xl text-muted">{node.detail}</p>
+            <p className="mt-4 text-lg" aria-live="polite">
+              {step}
+            </p>
+
+            {(waiting || (stage === OUTPUT && approved)) && (
+              <div className="mt-4 max-w-2xl rounded-xl border border-line bg-ink-950 p-4">
+                <p className="text-sm text-muted">
+                  {approved ? "Approved by you (sample)" : revisions ? "Sample draft, rewritten" : "Sample draft"}
+                </p>
+                <p className="mt-1">{draft}</p>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            {waiting ? (
+              <>
+                <button type="button" className="btn btn-primary" onClick={() => dispatch({ type: "approve" })}>
+                  <Check size={18} aria-hidden /> Approve and send
+                </button>
+                <button type="button" className="btn btn-ghost" onClick={() => dispatch({ type: "reject" })}>
+                  <Undo2 size={18} aria-hidden /> Send back
+                </button>
+              </>
+            ) : running ? (
+              <button type="button" className="btn btn-ghost" onClick={() => dispatch({ type: "pause" })}>
+                <Pause size={18} aria-hidden /> Pause
+              </button>
+            ) : stage === OUTPUT ? (
+              <button type="button" className="btn btn-primary" onClick={() => dispatch({ type: "start" })}>
+                <RotateCcw size={18} aria-hidden /> Run again
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => dispatch({ type: stage === 0 ? "start" : "resume" })}
+              >
+                <Play size={18} aria-hidden /> {stage === 0 ? "Run sample" : "Continue from here"}
+              </button>
+            )}
           </div>
         </div>
       </div>

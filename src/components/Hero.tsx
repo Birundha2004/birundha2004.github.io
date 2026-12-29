@@ -1,8 +1,15 @@
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail, MessageCircle } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../data/content";
+import WorkflowRail from "./WorkflowRail";
 
-export default function Hero() {
+export default function Hero({
+  onAsk,
+  onSelectStage,
+}: {
+  onAsk: () => void;
+  onSelectStage: (stage: number) => void;
+}) {
   const reduce = useReducedMotion();
   const resumeHref = `${import.meta.env.BASE_URL}${profile.resumeFile}`;
 
@@ -38,6 +45,9 @@ export default function Hero() {
           >
             <Download size={18} aria-hidden /> Download Resume
           </a>
+          <button type="button" className="btn btn-ghost" onClick={onAsk}>
+            <MessageCircle size={18} aria-hidden /> Ask About Me
+          </button>
           <a href="#contact" className="btn btn-ghost">
             <Mail size={18} aria-hidden /> Contact Me
           </a>
@@ -50,6 +60,7 @@ export default function Hero() {
             </li>
           ))}
         </ul>
+        <WorkflowRail onSelect={onSelectStage} />
       </motion.div>
     </section>
   );

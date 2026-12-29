@@ -159,6 +159,11 @@ export const scenarios = [
       "The suggested answer is checked against product details.",
       "The reply is sent on WhatsApp.",
     ],
+    // First draft, then the version shown after a visitor sends it back.
+    drafts: [
+      "Hello! For a small workshop, our sample Model A should suit you. Shall I share a quotation?",
+      "Hello! Our sample Model A is the compact option, so it suits a small workshop. If you tell me what you'll use it for, I can confirm the fit before we quote.",
+    ],
   },
   {
     id: "quote",
@@ -172,6 +177,10 @@ export const scenarios = [
       "Item and price are looked up in the accounting tool.",
       "A staff member reviews and approves the draft.",
       "The draft quotation is updated and shared.",
+    ],
+    drafts: [
+      "Hello! Here is your quotation: 2 × sample Model A at 500 each, total 1,000 (sample prices).",
+      "Hello! Here is your quotation: 2 × sample Model A at 500 each, total 1,000 (sample prices). Please confirm the delivery address and we'll finalise it.",
     ],
   },
 ];

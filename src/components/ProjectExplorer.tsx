@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { projects } from "../data/content";
 import { filterProjects, type CategoryFilter } from "../lib/filterProjects";
+import { projectId } from "../lib/evidence";
 import Reveal from "./Reveal";
 
 const categories: CategoryFilter[] = [
@@ -82,7 +83,7 @@ export default function ProjectExplorer() {
       ) : (
         <ul className="mt-4 grid gap-4 md:grid-cols-2">
           {results.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} id={projectId(p.id)} className="jump-target">
               <article className="card h-full p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="chip">{p.category}</span>
