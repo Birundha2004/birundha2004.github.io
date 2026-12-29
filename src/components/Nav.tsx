@@ -8,7 +8,7 @@ export const sections = [
   { id: "experience", label: "Experience" },
   { id: "case-study", label: "Case Study" },
   { id: "projects", label: "Projects" },
-  { id: "architecture", label: "Architecture" },
+  { id: "architecture", label: "Demo" },
   { id: "credentials", label: "Credentials" },
   { id: "contact", label: "Contact" },
 ];
@@ -22,6 +22,20 @@ export default function Nav() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const [current, setCurrent] = useState("");
+  useEffect(() => {
+    const spy = () => {
+      let found = "";
+      for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= 120) found = s.id;
+      }
+      setCurrent(found);
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    return () => window.removeEventListener("scroll", spy);
   }, []);
 
   useEffect(() => {
@@ -52,7 +66,10 @@ export default function Nav() {
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
-                className="text-sm text-muted transition-colors hover:text-text"
+                aria-current={current === s.id ? "true" : undefined}
+                className={`text-sm transition-colors hover:text-text ${
+                  current === s.id ? "text-cyan" : "text-muted"
+                }`}
               >
                 {s.label}
               </a>

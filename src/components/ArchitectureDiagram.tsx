@@ -1,25 +1,76 @@
-import { useState } from "react";
-import { architectureNodes } from "../data/content";
+import { useEffect, useState } from "react";
+import { architectureNodes, scenarios } from "../data/content";
 import Reveal from "./Reveal";
 
 export default function ArchitectureDiagram() {
   const [active, setActive] = useState(0);
   const node = architectureNodes[active];
+  const [scenarioId, setScenarioId] = useState(scenarios[0].id);
+  const [running, setRunning] = useState(false);
+  const scenario = scenarios.find((s) => s.id === scenarioId) ?? scenarios[0];
 
-  const move = (delta: number) =>
+  useEffect(() => {
+    if (!running) return;
+    if (active === architectureNodes.length - 1) {
+      setRunning(false);
+      return;
+    }
+    const t = window.setTimeout(() => setActive((i) => i + 1), 1800);
+    return () => window.clearTimeout(t);
+  }, [running, active]);
+
+  const select = (i: number) => {
+    setRunning(false);
+    setActive(i);
+  };
+
+  const move = (delta: number) => {
+    setRunning(false);
     setActive((i) => (i + delta + architectureNodes.length) % architectureNodes.length);
+  };
 
   return (
     <section id="architecture" className="mx-auto max-w-6xl px-5 py-16">
       <Reveal>
-        <h2 className="section-title">AI agent architecture</h2>
+        <h2 className="section-title">Try the workflow</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          A simplified, generic view of how an enquiry flows through the agent workflow. Select a
-          stage to see what happens there. It shows no internal endpoints or company data.
+          Pick a sample enquiry and run it, or select any stage. This is a simplified illustration
+          with made-up data, not a live system.
         </p>
       </Reveal>
 
-      <div className="mt-8">
+      <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Sample enquiry">
+        {scenarios.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={s.id === scenarioId}
+            onClick={() => {
+              setScenarioId(s.id);
+              select(0);
+            }}
+            className={`rounded-full border px-4 py-1.5 text-sm ${
+              s.id === scenarioId ? "border-cyan bg-cyan/15 text-text" : "border-line text-muted hover:text-text"
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="btn btn-primary !py-2"
+          onClick={() => {
+            if (running) return setRunning(false);
+            setActive(0);
+            setRunning(true);
+          }}
+        >
+          {running ? "Pause" : "Run sample"}
+        </button>
+      </div>
+      <p className="card mt-4 inline-block px-4 py-3">“{scenario.message}”</p>
+
+      <div className="mt-5">
         <ol
           role="tablist"
           aria-label="Agent workflow stages"
@@ -45,7 +96,7 @@ export default function ArchitectureDiagram() {
                   aria-selected={selected}
                   aria-controls="arch-panel"
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(i)}
+                  onClick={() => select(i)}
                   className={`flex-1 rounded-xl border px-3 py-3 text-left text-sm transition-colors lg:text-center ${
                     selected
                       ? "border-cyan bg-cyan/10 text-text shadow-[0_0_30px_-8px_rgb(34_211_238/0.6)]"
@@ -81,6 +132,9 @@ export default function ArchitectureDiagram() {
             <span className="gradient-text">{node.label}</span>
           </h3>
           <p className="mt-2 text-muted">{node.detail}</p>
+          <p className="mt-3 border-l-2 border-cyan pl-3" aria-live="polite">
+            {scenario.steps[active]}
+          </p>
           <div className="mt-4 flex gap-2">
             <button type="button" className="btn btn-ghost !py-2" onClick={() => move(-1)}>
               Previous stage

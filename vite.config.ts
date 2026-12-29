@@ -3,7 +3,7 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-// GitHub Pages serves this project at /birundha-portfolio/
+// Served from the root of birundha2004.github.io
 export default defineConfig({
   base: "/",
   plugins: [react(), tailwindcss()],

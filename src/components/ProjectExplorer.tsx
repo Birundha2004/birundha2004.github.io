@@ -20,8 +20,8 @@ export default function ProjectExplorer() {
       <Reveal>
         <h2 className="section-title">Project explorer</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Filter by category or search by technology. The sales automation platform is a private
-          company case study; the others are personal or academic projects.
+          Filter by category or search by technology, then open a card to see what I built. The
+          agent platform is a private company system.
         </p>
       </Reveal>
 
@@ -55,7 +55,7 @@ export default function ProjectExplorer() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search e.g. Flask, n8n, OpenCV"
+            placeholder="Search e.g. n8n, Zoho, Odoo"
             className="w-full rounded-lg border border-line bg-ink-900 py-2 pl-9 pr-3 text-sm placeholder:text-muted/70"
           />
         </label>
@@ -89,12 +89,14 @@ export default function ProjectExplorer() {
                   <span className="text-xs text-muted">{p.kind}</span>
                 </div>
                 <h3 className="mt-3 font-display text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-muted">{p.summary}</p>
-                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted marker:text-violet">
-                  {p.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
+                <p className="mt-2 text-muted">
+                  <span className="font-medium text-text">Need: </span>
+                  {p.need}
+                </p>
+                <details className="mt-3">
+                  <summary className="cursor-pointer text-sm text-cyan">What I built</summary>
+                  <p className="mt-2 text-muted">{p.built}</p>
+                </details>
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
                   {p.tech.map((t) => (
                     <li key={t} className="chip">
@@ -102,7 +104,7 @@ export default function ProjectExplorer() {
                     </li>
                   ))}
                 </ul>
-                {p.id === "sales-automation" && (
+                {p.id === "agent-platform" && (
                   <a href="#case-study" className="mt-4 inline-block text-sm text-cyan underline">
                     Read the case study
                   </a>

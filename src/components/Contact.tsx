@@ -1,8 +1,18 @@
+import { useState } from "react";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { profile } from "../data/content";
 import Reveal from "./Reveal";
 
 export default function Contact() {
+  const [status, setStatus] = useState("");
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setStatus("Email address copied");
+    } catch {
+      setStatus("Copy failed. Please select the address above.");
+    }
+  };
   const links = [
     { icon: Mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
     { icon: Phone, label: "Phone", value: profile.phone, href: profile.phoneHref },
@@ -15,8 +25,7 @@ export default function Contact() {
       <Reveal>
         <h2 className="section-title">Contact</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          I'm open to Agentic AI, AI, Generative AI, Python and AI automation roles in Dubai, UAE.
-          The quickest way to reach me is by email.
+          I'm open to AI automation and business process automation roles. {profile.availability}
         </p>
       </Reveal>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -40,6 +49,12 @@ export default function Contact() {
           );
         })}
       </ul>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <button type="button" className="btn btn-ghost" onClick={copyEmail}>
+          Copy email address
+        </button>
+        <span role="status" className="text-sm text-muted">{status}</span>
+      </div>
     </section>
   );
 }

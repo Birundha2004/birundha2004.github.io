@@ -3,6 +3,8 @@ import {
   certifications,
   education,
   plannedCertifications,
+  languages,
+  softSkills,
   profile,
 } from "../data/content";
 import Reveal from "./Reveal";
@@ -36,6 +38,10 @@ export default function Credentials() {
               </li>
             ))}
           </ul>
+          <h3 className="mt-8 font-display text-lg font-semibold">Soft skills</h3>
+          <p className="mt-2 text-muted">{softSkills.join(" · ")}</p>
+          <h3 className="mt-6 font-display text-lg font-semibold">Languages</h3>
+          <p className="mt-2 text-muted">{languages.join(" · ")}</p>
         </Reveal>
 
         <div className="space-y-10">

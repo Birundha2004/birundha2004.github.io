@@ -1,79 +1,54 @@
 // Single source of truth for all portfolio content.
-// Edit this file to update the site. Nothing here is confidential company data.
+// Edit this file to update the site. Keep it in step with public/resume.pdf.
 
 export const profile = {
   name: "Birundha I",
-  title: "Agentic AI & Python Developer",
+  title: "AI & Business Process Automation",
   email: "birundhabhuvana1312@gmail.com",
-  phone: "+971 55 649 4897",
-  phoneHref: "tel:+971556494897",
+  phone: "+971 55 263 1087",
+  phoneHref: "tel:+971552631087",
   linkedin: "https://linkedin.com/in/birundha-i",
   github: "https://github.com/Birundha2004",
-  location: "Chennai, Tamil Nadu, India",
+  location: "Dubai, UAE",
   siteUrl: "https://birundha2004.github.io/",
-  // Placeholder file lives in public/resume.pdf (replace it with your latest PDF)
   resumeFile: "resume.pdf",
-  resumeDownloadName: "Birundha_I_Resume.pdf",
-  headline: "Building Intelligent AI Agents for Real-World Business Workflows.",
+  resumeDownloadName: "Birundha_I_AI_Process_Automation_Resume.pdf",
+  photoFile: "photo.jpg",
   intro:
-    "I'm Birundha, an AI & Data Science graduate and Agentic AI & Python Developer with hands-on experience integrating LLM-powered agents, business systems, and workflow automation.",
-  // Shown in the hero. Not a claim of arrival: travel is planned.
-  availability:
-    "Based in Dubai, UAE, open to Agentic AI and AI engineering roles.",
+    "I'm Birundha, an AI and Data Science graduate who builds practical AI tools and automations for business teams, from gathering requirements to deployment and handover.",
+  availability: "Based in Dubai and available immediately for on-site work.",
   targetRoles: [
-    "Agentic AI Engineer",
-    "AI Engineer",
-    "Generative AI Engineer",
-    "Python Developer",
-    "AI Automation Engineer",
+    "AI Automation",
+    "Business Process Automation",
+    "AI Agents",
+    "Systems Integration",
+    "Python",
   ],
 };
 
 export const about = [
-  "I'm an AI and Data Science graduate (B.Tech, S.A. Engineering College, Anna University (Autonomous)) and an Agentic AI & Python Developer with hands-on experience building LLM-powered agents that automate real business workflows.",
-  "I work with Python, Hermes Agent, MCP and RAG, and connect agents to CRM, accounting, helpdesk and WhatsApp systems, with persistent state, validation and approval steps so they keep working reliably after the demo.",
-  "Earlier, I built Python automation and IoT dashboard backends for industrial workflows, and computer vision and machine learning applications in Flask.",
+  "I'm an AI and Data Science graduate (B.Tech, S.A. Engineering College, Anna University) with hands-on experience gathering requirements from users, designing workflows, and connecting CRM, accounting and messaging systems through APIs.",
+  "I have deployed AI assistants for sales and customer enquiries, and I explain solutions in plain business language.",
 ];
+
+export const softSkills = [
+  "Communication",
+  "Problem solving",
+  "Strategic thinking",
+  "Time management",
+  "Team collaboration",
+  "Adaptability",
+];
+
+export const languages = ["English", "Tamil"];
+
 export const skillGroups = [
-  {
-    title: "AI & Agents",
-    items: [
-      "Agentic AI",
-      "LLMs",
-      "RAG",
-      "Prompt Engineering",
-      "Hermes Agent",
-      "MCP",
-      "Machine Learning",
-      "Computer Vision",
-    ],
-  },
-  {
-    title: "Programming & Backend",
-    items: ["Python", "SQL", "Flask", "REST APIs", "SQLite"],
-  },
-  {
-    title: "Business Systems",
-    items: [
-      "Zoho CRM",
-      "Zoho Books",
-      "Chatwoot",
-      "WhatsApp Business API",
-      "n8n",
-    ],
-  },
-  {
-    title: "DevOps & Tools",
-    items: ["Docker", "Linux", "Git", "OpenRouter", "Ollama"],
-  },
-  {
-    title: "ML & Vision",
-    items: ["TensorFlow", "OpenCV"],
-  },
-  {
-    title: "Analytics",
-    items: ["Power BI", "Tableau", "Microsoft Excel"],
-  },
+  { title: "Process Improvement", items: ["Requirement gathering", "Workflow design", "Reducing repeated manual work"] },
+  { title: "AI & Automation", items: ["AI agents", "LLMs", "RAG", "Prompt engineering", "Hermes Agent", "OpenRouter", "Ollama", "n8n", "Power Automate"] },
+  { title: "Systems Integration", items: ["REST APIs", "Zoho CRM", "Zoho Books", "Odoo ERP", "WhatsApp Business API"] },
+  { title: "Programming & Data", items: ["Python", "SQL", "Relational databases", "Flask"] },
+  { title: "Delivery & Infrastructure", items: ["Testing", "Deployment", "Documentation & handover", "Docker", "Linux", "Git", "GitHub"] },
+  { title: "Reporting", items: ["Excel", "Power BI", "Tableau"] },
 ];
 
 export const experience = [
@@ -82,165 +57,122 @@ export const experience = [
     company: "Sree Karuviyiyal",
     period: "June 2026 – October 2026",
     points: [
-      "Work on specialist AI-agent workflows built with the Hermes Agent framework.",
-      "Integrate Zoho CRM, Zoho Books, Chatwoot and WhatsApp Business API into agent workflows.",
-      "Contribute to event-driven customer communication, AI-assisted contact extraction and synchronisation, and conversational quotation processing.",
-      "Work with persistent workflow state, duplicate-job protection, webhook verification and recovery.",
-      "Deploy AI services with Docker and Linux, and use regression-test tooling for the workflows.",
+      "Worked with business stakeholders to understand requirements and design automation solutions.",
+      "Built AI agent workflows for lead processing, lead qualification and personalised email replies.",
+      "Integrated WhatsApp Business API and Zoho CRM so enquiries reach the right records.",
+      "Connected customer enquiries with Zoho Books to support quotation generation.",
+      "Built a knowledge base from company product documents, using RAG to answer questions.",
+      "Deployed AI services in Docker containers on Linux, using OpenRouter and Ollama models.",
+      "Documented workflows and deployments for support and handover.",
     ],
   },
   {
-    role: "Software Intern",
+    role: "Intern",
     company: "Surya Induction Engineering",
     period: "October 2025 – May 2026",
     points: [
-      "Developed Python automation tools for industrial workflows.",
-      "Built backend modules for IoT monitoring dashboards.",
-      "Implemented industrial data processing and alert mechanisms.",
+      "Built Python automation tools that reduce repeated manual steps.",
+      "Developed backend modules for IoT dashboards used to monitor industrial equipment.",
+      "Implemented data alerts that flag conditions needing action.",
+      "Tested monitoring workflows to find problems and recorded the results.",
     ],
   },
   {
-    role: "AI Trainee",
+    role: "Research & Consulting Intern",
     company: "Aristoverse Deep Tech",
     period: "June 2025 – August 2025",
     points: [
-      "Integrated machine learning models into Flask web applications.",
-      "Developed computer vision applications using TensorFlow and OpenCV.",
-      "Tested and optimised AI models.",
+      "Supported research on AI-based applications and innovation prototypes.",
+      "Assisted with testing and technical documentation.",
     ],
   },
 ];
 
 export const caseStudy = {
-  title: "AI-Powered Sales & Business Automation Platform",
+  title: "Enterprise AI Agent Platform",
   badge: "Professional case study · Private company system",
-  tech: [
-    "Python",
-    "Flask",
-    "Hermes Agent",
-    "MCP",
-    "Zoho CRM",
-    "Zoho Books",
-    "Chatwoot",
-    "WhatsApp Business API",
-    "Docker",
-    "SQLite",
-    "LLM integrations",
-  ],
+  tech: ["Python", "Hermes Agent", "RAG", "Zoho CRM", "Zoho Books", "WhatsApp Business API", "Docker"],
   capabilities: [
-    {
-      id: "A",
-      title: "Customer communication & lead automation",
-      points: [
-        "Event-driven workflows",
-        "Independent email and WhatsApp tasks",
-        "Duplicate-job protection",
-        "CRM-linked customer context",
-      ],
-    },
-    {
-      id: "B",
-      title: "AI-assisted contact extraction",
-      points: [
-        "Image-based contact extraction",
-        "Identity validation",
-        "Field preservation",
-        "CRM and accounting synchronisation",
-      ],
-    },
-    {
-      id: "C",
-      title: "Conversational quotation automation",
-      points: [
-        "Customer-scoped state",
-        "Product and pricing validation",
-        "Staff approval workflows",
-        "Draft quotation updates",
-      ],
-    },
-    {
-      id: "D",
-      title: "Agent orchestration & reliability",
-      points: [
-        "Specialist agent profiles",
-        "Scoped tool access",
-        "Persistent state",
-        "Webhook verification",
-        "Error recovery and Docker deployment",
-      ],
-    },
+    { id: "A", title: "Lead handling", points: ["Lead processing and qualification", "Personalised email replies", "Enquiries matched to CRM records"] },
+    { id: "B", title: "Product knowledge", points: ["Knowledge base from product documents", "RAG-based question answering"] },
+    { id: "C", title: "Quotation support", points: ["Customer enquiries connected to Zoho Books", "Product and pricing validation", "Staff approval before customer-facing output"] },
+    { id: "D", title: "Delivery & handover", points: ["Docker deployment on Linux", "OpenRouter and Ollama models", "Documented workflows and deployments"] },
   ],
 };
 
-export type ProjectCategory = "Agentic AI" | "Computer Vision" | "Automation" | "Mobile";
+export type ProjectCategory = "Agentic AI" | "Automation" | "Mobile";
 
 export interface Project {
   id: string;
   title: string;
   category: ProjectCategory;
-  kind: "Case study" | "Personal / academic project";
-  summary: string;
-  bullets: string[];
+  kind: "Case study" | "Project";
+  need: string;
+  built: string;
   tech: string[];
 }
 
-// Deliberately no repo/demo URLs — none are claimed.
+// Deliberately no repo/demo URLs until real ones exist.
 export const projects: Project[] = [
   {
-    id: "sales-automation",
-    title: "AI-Powered Sales & Business Automation Platform",
+    id: "agent-platform",
+    title: "Enterprise AI Agent Platform",
     category: "Agentic AI",
     kind: "Case study",
-    summary:
-      "Agent-driven customer communication, contact extraction and quotation workflows connected to CRM, accounting and messaging tools.",
-    bullets: [
-      "Event-driven email and WhatsApp workflows with duplicate-job protection",
-      "Scoped tool access and persistent state for specialist agents",
-      "Staff approval before customer-facing output",
-    ],
-    tech: ["Python", "Flask", "Hermes Agent", "MCP", "Zoho CRM", "Chatwoot", "Docker"],
+    need: "Faster handling of sales leads and product questions.",
+    built: "An AI assistant that analyses CRM leads, drafts sales emails and answers product questions, connected to WhatsApp Business API and Zoho CRM.",
+    tech: ["Hermes Agent", "RAG", "Zoho CRM", "WhatsApp Business API"],
   },
   {
     id: "news-automation",
     title: "AI-Powered News Content Automation",
     category: "Automation",
-    kind: "Personal / academic project",
-    summary:
-      "Turns RSS feeds into publish-ready article drafts with LLMs, with human approval over Telegram.",
-    bullets: [
-      "RSS feed processing",
-      "LLM-generated article drafts via n8n workflows",
-      "Telegram approval step for content validation",
-    ],
+    kind: "Project",
+    need: "Less manual drafting, with a person still in control.",
+    built: "An n8n and LLM workflow that turns RSS feeds into publish-ready articles, with a Telegram approval step before anything is published.",
     tech: ["n8n", "LLMs", "RSS", "Telegram"],
-  },
-  {
-    id: "sign-language",
-    title: "Sign Language Recognition Web Application",
-    category: "Computer Vision",
-    kind: "Personal / academic project",
-    summary:
-      "Real-time sign language recognition web app with spoken output for accessibility.",
-    bullets: [
-      "Recognition using TensorFlow and OpenCV",
-      "Flask backend exposing REST APIs",
-      "Text-to-speech output",
-    ],
-    tech: ["TensorFlow", "OpenCV", "Flask", "REST APIs"],
   },
   {
     id: "geoattendance",
     title: "GeoAttendance Mobile Application",
     category: "Mobile",
-    kind: "Personal / academic project",
-    summary:
-      "Attendance workflow concept built around GPS geofencing for check-in/check-out and Odoo ERP integration.",
-    bullets: [
-      "GPS geofencing for check-in and check-out",
-      "Integration with Odoo ERP over REST APIs",
-      "Attendance and leave views",
+    kind: "Project",
+    need: "Accurate attendance records linked to the company ERP.",
+    built: "An Android app connected to Odoo ERP through REST APIs, with GPS check-in, employee and leave data, and dashboards.",
+    tech: ["Android", "Odoo ERP", "REST APIs", "GPS"],
+  },
+];
+
+// Illustrative scenarios for the interactive demo. All names and data are made up.
+// Each has one line per stage in architectureNodes.
+export const scenarios = [
+  {
+    id: "product",
+    label: "Product question",
+    message: "Hi, which model suits a small workshop?",
+    steps: [
+      "A WhatsApp message arrives from a sample customer.",
+      "The webhook is verified and one job is created.",
+      "The sample CRM record and earlier messages are loaded.",
+      "The product assistant takes the task.",
+      "It searches the product knowledge base.",
+      "The suggested answer is checked against product details.",
+      "The reply is sent on WhatsApp.",
     ],
-    tech: ["GPS geofencing", "Odoo ERP", "REST APIs", "Android"],
+  },
+  {
+    id: "quote",
+    label: "Quotation request",
+    message: "Please send a quotation for 2 units.",
+    steps: [
+      "An email arrives from a sample customer.",
+      "The event is registered once, so a repeat delivery is ignored.",
+      "The sample customer's CRM record is loaded.",
+      "The quotation assistant takes the task.",
+      "Item and price are looked up in the accounting tool.",
+      "A staff member reviews and approves the draft.",
+      "The draft quotation is updated and shared.",
+    ],
   },
 ];
 
@@ -300,13 +232,9 @@ export const certifications = [
   { title: "Data Analytics Job Simulation", issuer: "Deloitte (Forage)", date: "February 2025" },
   { title: "SQL and Relational Databases 101", issuer: "IBM Cognitive Class", date: "January 2025" },
   { title: "Data Analysis with Python", issuer: "IBM Cognitive Class", date: "July 2024" },
-  { title: "Python Programming for Beginners", issuer: "Udemy", date: "July 2024" },
   { title: "ChatGPT for Excel", issuer: "Great Learning Academy", date: "June 2024" },
 ];
 
-// Future certifications: add entries here with earned: false.
-// They are only shown as "In progress" and never as earned until you set earned: true
-// and move them to the list above.
 export const plannedCertifications: { title: string; issuer: string; earned: false }[] = [];
 
 export const education = {

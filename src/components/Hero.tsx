@@ -13,10 +13,16 @@ export default function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
+        <img
+          src={`${import.meta.env.BASE_URL}${profile.photoFile}`}
+          alt={profile.name}
+          width={425}
+          height={477}
+          className="mb-8 h-auto w-32 rounded-2xl border border-line md:float-right md:ml-10 md:w-60"
+        />
         <p className="chip mb-6">{profile.title}</p>
         <h1 className="font-display text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-          <span className="gradient-text">Building Intelligent AI Agents</span> for Real-World
-          Business Workflows.
+          <span className="gradient-text">AI Automation</span> for Real Business Processes.
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">{profile.intro}</p>
         <p className="mt-3 max-w-2xl text-sm text-muted">{profile.availability}</p>
