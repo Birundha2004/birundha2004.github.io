@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { motion } from "motion/react";
 import { skillGroups } from "../data/content";
 import { findEvidence } from "../lib/evidence";
 import Reveal from "./Reveal";
@@ -39,7 +40,13 @@ export default function Skills({ onOpenProject }: { onOpenProject: () => void })
                 </ul>
                 <div id={panelId} aria-live="polite">
                   {active && (
-                    <div className="mt-5 border-t border-line pt-4">
+                    <motion.div
+                      key={active}
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="mt-5 border-t border-line pt-4"
+                    >
                       {evidence.length === 0 ? (
                         <p className="text-sm text-muted">
                           {active} is part of my toolkit.{" "}
@@ -66,7 +73,7 @@ export default function Skills({ onOpenProject }: { onOpenProject: () => void })
                           ))}
                         </ul>
                       )}
-                    </div>
+                    </motion.div>
                   )}
                 </div>
               </div>

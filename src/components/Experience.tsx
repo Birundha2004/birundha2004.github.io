@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { Briefcase, ChevronDown } from "lucide-react";
 import { experience } from "../data/content";
 import { experienceId } from "../lib/evidence";
@@ -7,13 +8,17 @@ import Reveal from "./Reveal";
 const PREVIEW = 2;
 
 export default function Experience() {
+  const list = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 70%", "end 60%"] });
+  const drawn = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
   const [open, setOpen] = useState<Record<number, boolean>>({});
   return (
     <section id="experience" className="mx-auto max-w-6xl px-5 py-16">
       <Reveal>
         <h2 className="section-title">Professional experience</h2>
       </Reveal>
-      <ol className="mt-8 space-y-5 border-l border-line pl-6">
+      <ol ref={list} className="relative mt-8 space-y-5 border-l border-line pl-6">
+        <motion.li aria-hidden role="presentation" className="timeline-line" style={{ scaleY: drawn }} />
         {experience.map((e, i) => (
           <li key={e.role + e.company} id={experienceId(i)} className="jump-target relative">
             <span

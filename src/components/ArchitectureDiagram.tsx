@@ -2,6 +2,7 @@ import { useEffect, useReducer, useState } from "react";
 import { Check, Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import { architectureNodes, scenarios } from "../data/content";
 import { APPROVAL, OUTPUT, initialWorkflow, workflowReducer } from "../lib/workflow";
+import { motion } from "motion/react";
 import Reveal from "./Reveal";
 
 export interface StageRequest {
@@ -81,6 +82,14 @@ export default function ArchitectureDiagram({ request }: { request: StageRequest
       <p className="card mt-4 w-fit px-4 py-3">“{scenario.message}”</p>
 
       <div className="mt-5">
+        <div aria-hidden className="mb-3 h-1 overflow-hidden rounded-full bg-ink-700">
+          <motion.div
+            className="h-full origin-left bg-cyan"
+            initial={false}
+            animate={{ scaleX: (stage + 1) / architectureNodes.length }}
+            transition={{ duration: running ? 0.9 : 0.3, ease: "easeInOut" }}
+          />
+        </div>
         <div
           role="tablist"
           aria-label="Agent workflow stages"

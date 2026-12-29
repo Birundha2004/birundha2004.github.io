@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, useScroll } from "motion/react";
 import { profile } from "../data/content";
 
 export const sections = [
@@ -14,6 +15,7 @@ export const sections = [
 ];
 
 export default function Nav() {
+  const { scrollYProgress } = useScroll();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -104,6 +106,7 @@ export default function Nav() {
           ))}
         </ul>
       )}
+      <motion.div aria-hidden className="scroll-progress" style={{ scaleX: scrollYProgress }} />
     </header>
   );
 }

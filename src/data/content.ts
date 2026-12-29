@@ -26,6 +26,22 @@ export const profile = {
   ],
 };
 
+// Shown one at a time in the hero. Each is covered by the projects or experience below.
+export const automated = [
+  "sales lead replies",
+  "quotation requests",
+  "product questions",
+  "news drafting",
+  "attendance check-ins",
+];
+
+// Made-up content for the news project's mini demo.
+export const newsSample = {
+  headline: "Sample feed: City library extends weekend hours",
+  draft:
+    "The city library will stay open until 9 pm on weekends from next month. Staff say the change follows requests from students and working families.",
+};
+
 export const about = [
   "I'm an AI and Data Science graduate (B.Tech, S.A. Engineering College, Anna University) with hands-on experience gathering requirements from users, designing workflows, and connecting CRM, accounting and messaging systems through APIs.",
   "I have deployed AI assistants for sales and customer enquiries, and I explain solutions in plain business language.",

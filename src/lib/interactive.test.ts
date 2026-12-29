@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { profile, scenarios, skillGroups } from "../data/content";
+import { clampPoint, isOnSite } from "./geofence";
 import { answerQuestion, suggestedQuestions } from "./answer";
 import { findEvidence } from "./evidence";
 import { APPROVAL, AGENT, OUTPUT, initialWorkflow, workflowReducer, type WorkflowState } from "./workflow";
@@ -33,6 +34,14 @@ describe("answerQuestion", () => {
   });
   it("handles every listed skill", () => {
     for (const s of skillGroups.flatMap((g) => g.items)) expect(answerQuestion(`Do you know ${s}?`).text).toMatch(/^Yes/);
+  });
+});
+
+describe("attendance demo", () => {
+  it("only accepts points inside the workplace", () => {
+    expect(isOnSite({ x: 50, y: 50 })).toBe(true);
+    expect(isOnSite({ x: 14, y: 80 })).toBe(false);
+    expect(clampPoint({ x: -20, y: 200 })).toEqual({ x: 4, y: 96 });
   });
 });
 

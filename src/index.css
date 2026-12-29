@@ -55,7 +55,9 @@ body {
 }
 
 .card {
-  background: linear-gradient(180deg, rgb(17 26 54 / 0.85), rgb(10 16 36 / 0.85));
+  background:
+    radial-gradient(20rem circle at var(--x, 50%) var(--y, 50%), rgb(34 211 238 / var(--glow, 0)), transparent 70%),
+    linear-gradient(180deg, rgb(17 26 54 / 0.85), rgb(10 16 36 / 0.85));
   border: 1px solid var(--color-line);
   border-radius: 1rem;
   transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
@@ -127,6 +129,96 @@ body {
 
 .jump-target:target .card {
   border-color: var(--color-cyan);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --glow: 0.13;
+  }
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--color-cyan);
+}
+
+.scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--color-cyan);
+  transform-origin: left;
+}
+
+.timeline-line {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin: 0;
+  list-style: none;
+  background: var(--color-cyan);
+  transform-origin: top;
+}
+
+/* Attendance mini demo */
+.demo-map {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(var(--color-ink-700) 0 0) 0 28% / 100% 10px no-repeat,
+    linear-gradient(var(--color-ink-700) 0 0) 76% 0 / 10px 100% no-repeat,
+    linear-gradient(var(--color-ink-700) 0 0) 22% 0 / 10px 100% no-repeat,
+    var(--color-ink-950);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.demo-map:active {
+  cursor: grabbing;
+}
+.demo-zone {
+  position: absolute;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: start center;
+  padding-top: 8%;
+  transform: translate(-50%, -50%);
+  border: 2px dashed var(--color-blue);
+  border-radius: 50%;
+  background: rgb(96 165 250 / 0.12);
+  font-size: 0.8rem;
+  color: var(--color-text);
+  transition: background 0.25s, border-color 0.25s;
+}
+.demo-zone[data-inside="true"] {
+  border-color: var(--color-cyan);
+  background: rgb(34 211 238 / 0.25);
+}
+.demo-pin {
+  position: absolute;
+  padding: 0.4rem;
+  transform: translate(-50%, -85%);
+  color: var(--color-cyan);
+  cursor: inherit;
+  touch-action: none;
 }
 
 /* Hero workflow rail: vertical on phones, horizontal from 640px. */

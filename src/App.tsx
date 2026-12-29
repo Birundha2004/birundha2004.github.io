@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { MotionConfig } from "motion/react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -19,8 +20,21 @@ export default function App() {
   const [explorerKey, setExplorerKey] = useState(0);
   const resetExplorer = () => setExplorerKey((k) => k + 1);
 
+  // Lets each card light up under the pointer.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.<HTMLElement>(".card");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--x", `${e.clientX - box.left}px`);
+      card.style.setProperty("--y", `${e.clientY - box.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">
         Skip to content
       </a>
@@ -41,6 +55,6 @@ export default function App() {
       </main>
       <Footer />
       <AskMe open={askOpen} setOpen={setAskOpen} onOpenProject={resetExplorer} />
-    </>
+    </MotionConfig>
   );
 }

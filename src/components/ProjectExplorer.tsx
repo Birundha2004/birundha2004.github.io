@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { projects } from "../data/content";
 import { filterProjects, type CategoryFilter } from "../lib/filterProjects";
 import { projectId } from "../lib/evidence";
+import ProjectDemo from "./ProjectDemos";
 import Reveal from "./Reveal";
 
 const categories: CategoryFilter[] = [
@@ -12,6 +14,7 @@ const categories: CategoryFilter[] = [
 
 export default function ProjectExplorer() {
   const [category, setCategory] = useState<CategoryFilter>("All");
+  const reduce = useReducedMotion();
   const [query, setQuery] = useState("");
 
   const results = useMemo(() => filterProjects(projects, category, query), [category, query]);
@@ -81,9 +84,19 @@ export default function ProjectExplorer() {
           </button>
         </div>
       ) : (
-        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+        <ul className="relative mt-4 grid items-start gap-4 md:grid-cols-2">
+          <AnimatePresence mode="popLayout" initial={false}>
           {results.map((p) => (
-            <li key={p.id} id={projectId(p.id)} className="jump-target">
+            <motion.li
+              key={p.id}
+              id={projectId(p.id)}
+              className="jump-target"
+              layout={reduce ? false : "position"}
+              initial={reduce ? false : { opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduce ? undefined : { opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.25 }}
+            >
               <article className="card h-full p-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="chip">{p.category}</span>
@@ -110,9 +123,11 @@ export default function ProjectExplorer() {
                     Read the case study
                   </a>
                 )}
+                <ProjectDemo id={p.id} />
               </article>
-            </li>
+            </motion.li>
           ))}
+          </AnimatePresence>
         </ul>
       )}
     </section>
